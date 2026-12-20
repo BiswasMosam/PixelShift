@@ -1,0 +1,22 @@
+# PixelShift
+
+> A free image converter that runs entirely in the browser. Drop in one image or a hundred, pick a format, download. Nothing is uploaded and there is no account.
+
+- Reads: HEIC, HEIF, JPG, PNG, WEBP, AVIF, TIFF, GIF, BMP, ICO, SVG
+- Writes: PNG, JPG, WEBP, TIFF, BMP, ICO, and AVIF where the browser can encode it
+- Cost: free, MIT licence
+- Everything in one file: https://www.mosambiswas.com/PixelShift/llms-full.txt
+
+## Use it
+
+- [PixelShift](https://www.mosambiswas.com/PixelShift/): the converter itself
+
+## Source
+
+- [Repository](https://github.com/BiswasMosam/PixelShift): vanilla HTML, CSS and JavaScript with no build step
+- [README](https://github.com/BiswasMosam/PixelShift#readme): features, formats and how each one is decoded and encoded
+
+## Elsewhere
+
+- [Mosam Biswas](https://www.mosambiswas.com/): the maker's portfolio
+- [llms.txt for the whole site](https://www.mosambiswas.com/llms.txt)

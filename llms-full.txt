@@ -1,0 +1,57 @@
+# PixelShift
+
+> A free image converter that runs entirely in the browser. Drop in one image or a hundred, pick a format, download. Nothing is uploaded and there is no account.
+
+- Open it: https://www.mosambiswas.com/PixelShift/
+- Source: https://github.com/BiswasMosam/PixelShift
+- Licence: MIT
+- Stack: vanilla HTML, CSS and JavaScript, HTML5 Canvas, no build step, no backend
+
+Made by [Mosam Biswas](https://www.mosambiswas.com/), a software engineer in Navi Mumbai, India.
+
+## What it does
+
+- Converts a batch in one click. One image downloads directly, several come as a single ZIP.
+- Opens iPhone photos (HEIC and HEIF) in every browser, not only Safari.
+- Has a quality slider for JPG, WEBP and AVIF output.
+- Takes images dragged anywhere onto the page.
+- Shows every image with its name, dimensions and file size, and lets you remove any one of them.
+- Fills a white background when a transparent image becomes JPG or BMP, so it does not turn black.
+- Skips a file it cannot read with a message, instead of dropping it silently.
+
+## Formats
+
+| Direction | Formats |
+|---|---|
+| In | HEIC, HEIF, JPG, PNG, WEBP, AVIF, TIFF, GIF, BMP, ICO, SVG, and anything else the browser can display |
+| Out | PNG, JPG, WEBP, TIFF, BMP, ICO, and AVIF where the browser can encode it |
+
+- AVIF output appears only in browsers that can encode it. Elsewhere the button is hidden.
+- ICO output is one 256 px icon, the image centred on a transparent square.
+- Multi-page TIFFs use the largest page. Animated GIFs and HEIC bursts use the first frame.
+- HEIC output is not offered, because browsers have no HEVC encoder.
+
+## How to use it
+
+1. Open https://www.mosambiswas.com/PixelShift/
+2. Drop images on the page, or click to choose them.
+3. Pick an output format.
+4. Set the quality for JPG, WEBP or AVIF.
+5. Press Convert and download.
+
+## How it works
+
+1. The first bytes of each file are checked, because Windows often reports no type for a .heic file.
+2. The browser tries to decode the file itself. If it cannot, HEIC goes through heic-to (libheif in a Web Worker) and TIFF through UTIF.js.
+3. Each image is drawn on a canvas at its own size and exported with canvas.toBlob.
+4. BMP and ICO are written byte by byte, and TIFF through UTIF.js, since a canvas cannot export them.
+5. Several results are packed into a ZIP with JSZip.
+
+## Privacy
+
+Conversion happens on the device, so images are never sent to a server. The HEIC and TIFF decoders and the ZIP library are downloaded from public CDNs the first time they are needed.
+
+## Limits
+
+- HEIC and TIFF need a network connection the first time, to fetch their decoders.
+- There is no HEIC output and no animation: one frame in, one image out.
